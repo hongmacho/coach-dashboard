@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const DEFAULT_USER_ID = "default-user-id";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const classes = await classRepository.findAll(DEFAULT_USER_ID);
     return NextResponse.json(classes);

@@ -55,7 +55,7 @@ export default function ClientDetailPage() {
         setError(null);
       } catch (err) {
         setError("클라이언트 정보를 불러올 수 없습니다.");
-        console.error(err);
+        console.error("Error fetching client:", err);
       } finally {
         setIsLoading(false);
       }
@@ -193,8 +193,8 @@ export default function ClientDetailPage() {
                   <p className="text-xs text-gray-500">
                     {(() => {
                       try {
-                        const exercises = JSON.parse(session.exercises);
-                        return exercises.map((e: any) => e.name).join(", ");
+                        const exercises = JSON.parse(session.exercises) as Array<{ name: string }>;
+                        return exercises.map((e) => e.name).join(", ");
                       } catch {
                         return "-";
                       }

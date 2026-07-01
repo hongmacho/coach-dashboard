@@ -1,7 +1,5 @@
 import Database from "better-sqlite3";
 import path from "path";
-import * as schema from "./schema";
-import { drizzle } from "drizzle-orm/better-sqlite3";
 
 const dbPath = path.join(process.cwd(), "coach.db");
 const sqlite = new Database(dbPath);
@@ -9,21 +7,8 @@ const sqlite = new Database(dbPath);
 // Enable foreign keys
 sqlite.pragma("foreign_keys = ON");
 
-const db = drizzle(sqlite, { schema });
-
 export async function migrate() {
   try {
-    // Get all tables from schema
-    const tables = [
-      schema.users,
-      schema.clients,
-      schema.workoutSessions,
-      schema.clientPortfolio,
-      schema.invoices,
-      schema.classes,
-      schema.classAttendance,
-    ];
-
     // Create tables using raw SQL (for simplicity)
     sqlite.exec(`
       CREATE TABLE IF NOT EXISTS users (

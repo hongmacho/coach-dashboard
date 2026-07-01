@@ -16,8 +16,6 @@ interface Client {
   updatedAt: Date;
 }
 
-const DEFAULT_USER_ID = "default-user-id";
-
 export default function ClientsPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [searchQuery, setSearchQuery] = useState("");

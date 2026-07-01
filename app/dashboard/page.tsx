@@ -12,7 +12,7 @@ function formatCurrency(amount: number): string {
   }).format(amount);
 }
 
-export default async function Dashboard() {
+async function getDashboardData() {
   try {
     const clients = await clientRepository.findAll(DEFAULT_USER_ID);
     const activeClients = clients.filter((c) => c.status === "active").length;
@@ -34,7 +34,30 @@ export default async function Dashboard() {
 
     const classes = await classRepository.findAll(DEFAULT_USER_ID).catch(() => []);
 
+    return { clients, activeClients, monthlyRevenue, renewalRate, classes, invoices };
+  } catch (error) {
+    console.error("Dashboard error:", error);
+    return null;
+  }
+}
+
+export default async function Dashboard() {
+  const data = await getDashboardData();
+
+  if (!data) {
     return (
+      <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+        <h3 className="text-red-800 font-medium mb-2">오류가 발생했습니다</h3>
+        <p className="text-red-600 text-sm">
+          대시보드를 로드할 수 없습니다. 나중에 다시 시도해주세요.
+        </p>
+      </div>
+    );
+  }
+
+  const { clients, activeClients, monthlyRevenue, renewalRate, classes, invoices } = data;
+
+  return (
       <div>
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900">대시보드</h2>
@@ -189,15 +212,4 @@ export default async function Dashboard() {
         )}
       </div>
     );
-  } catch (error) {
-    console.error("Dashboard error:", error);
-    return (
-      <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-        <h3 className="text-red-800 font-medium mb-2">오류가 발생했습니다</h3>
-        <p className="text-red-600 text-sm">
-          대시보드를 로드할 수 없습니다. 나중에 다시 시도해주세요.
-        </p>
-      </div>
-    );
-  }
 }

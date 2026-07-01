@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 
 interface Invoice {
   id: string;
@@ -13,8 +12,6 @@ interface Invoice {
   status: "paid" | "unpaid";
   createdAt: Date;
 }
-
-const DEFAULT_USER_ID = "default-user-id";
 
 export default function BillingPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([]);

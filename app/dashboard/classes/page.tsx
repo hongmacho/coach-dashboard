@@ -13,8 +13,6 @@ interface Class {
   createdAt: Date;
 }
 
-const DEFAULT_USER_ID = "default-user-id";
-
 export default function ClassesPage() {
   const [classes, setClasses] = useState<Class[]>([]);
   const [isLoading, setIsLoading] = useState(true);
