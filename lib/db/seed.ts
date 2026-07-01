@@ -1,18 +1,17 @@
 import { db } from "./index";
 import { users, clients, workoutSessions, invoices, classes, clientPortfolio } from "./schema";
-import { v4 as uuid } from "crypto";
-
-const crypto = require("crypto");
+import { randomUUID } from "crypto";
+import { eq } from "drizzle-orm";
 
 function generateUuid() {
-  return crypto.randomUUID();
+  return randomUUID();
 }
 
 export async function seed() {
   try {
     // Create test user (coach)
     const userId = generateUuid();
-    const existingUser = await db.select().from(users).where(({ id }) => id === userId);
+    const existingUser = await db.select().from(users).where(eq(users.id, userId));
 
     if (existingUser.length === 0) {
       await db.insert(users).values({

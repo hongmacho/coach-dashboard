@@ -12,17 +12,17 @@ export interface Client {
   id: string;
   userId: string;
   name: string;
-  email?: string;
-  phone?: string;
-  goal?: string;
-  height?: number;
-  weight?: number;
-  status: "active" | "inactive";
-  subscriptionPlan?: "monthly" | "quarterly" | "yearly";
-  subscriptionPrice?: number;
-  subscriptionStart?: string;
-  subscriptionEnd?: string;
-  notes?: string;
+  email: string | null;
+  phone: string | null;
+  goal: string | null;
+  height: number | null;
+  weight: number | null;
+  status: string | null;
+  subscriptionPlan: string | null;
+  subscriptionPrice: number | null;
+  subscriptionStart: string | null;
+  subscriptionEnd: string | null;
+  notes: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -40,7 +40,7 @@ export interface WorkoutSession {
   clientId: string;
   workoutDate: string;
   exercises: Exercise[];
-  notes?: string;
+  notes: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -49,9 +49,9 @@ export interface PortfolioImage {
   id: string;
   clientId: string;
   imageUrl: string;
-  category: "before" | "after" | "progress";
-  takenAt?: string;
-  notes?: string;
+  category: string | null;
+  takenAt: string | null;
+  notes: string | null;
   createdAt: Date;
 }
 
@@ -59,9 +59,9 @@ export interface Invoice {
   id: string;
   clientId: string;
   amount: number;
-  dueDate?: string;
-  paidAt?: string;
-  status: "unpaid" | "paid";
+  dueDate: string | null;
+  paidAt: string | null;
+  status: string | null;
   createdAt: Date;
 }
 
@@ -69,10 +69,10 @@ export interface Class {
   id: string;
   userId: string;
   title: string;
-  scheduledAt?: Date;
-  zoomLink?: string;
-  capacity?: number;
-  description?: string;
+  scheduledAt: Date | null;
+  zoomLink: string | null;
+  capacity: number | null;
+  description: string | null;
   createdAt: Date;
   updatedAt: Date;
 }

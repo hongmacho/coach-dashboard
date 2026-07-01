@@ -47,10 +47,22 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 클래스
               </Link>
               <Link
+                href="/dashboard/schedule"
+                className="block px-4 py-2 rounded hover:bg-gray-200 text-gray-700"
+              >
+                일정
+              </Link>
+              <Link
                 href="/dashboard/billing"
                 className="block px-4 py-2 rounded hover:bg-gray-200 text-gray-700"
               >
                 결제 관리
+              </Link>
+              <Link
+                href="/dashboard/settings"
+                className="block px-4 py-2 rounded hover:bg-gray-200 text-gray-700"
+              >
+                설정
               </Link>
             </nav>
           </aside>

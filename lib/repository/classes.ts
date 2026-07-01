@@ -1,11 +1,11 @@
 import { db } from "@/lib/db";
 import { classes } from "@/lib/db/schema";
 import { Class } from "@/lib/types";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export class ClassRepository {
-  async create(userId: string, data: Omit<Class, "id" | "createdAt" | "updatedAt">): Promise<Class> {
+  async create(userId: string, data: Omit<Class, "id" | "userId" | "createdAt" | "updatedAt">): Promise<Class> {
     const id = randomUUID();
     const now = new Date();
 
@@ -32,7 +32,7 @@ export class ClassRepository {
 
   async findById(userId: string, classId: string): Promise<Class | null> {
     const result = await db.query.classes.findFirst({
-      where: (cls, { eq, and }) => and(eq(cls.id, classId), eq(cls.userId, userId)),
+      where: and(eq(classes.id, classId), eq(classes.userId, userId)),
     });
     return result || null;
   }
@@ -70,7 +70,7 @@ export class ClassRepository {
     const result = await db
       .update(classes)
       .set(updateData)
-      .where((cls, { eq, and }) => and(eq(cls.id, classId), eq(cls.userId, userId)))
+      .where(and(eq(classes.id, classId), eq(classes.userId, userId)))
       .returning();
 
     return result[0] || null;
@@ -79,7 +79,7 @@ export class ClassRepository {
   async delete(userId: string, classId: string): Promise<boolean> {
     await db
       .delete(classes)
-      .where((cls, { eq, and }) => and(eq(cls.id, classId), eq(cls.userId, userId)));
+      .where(and(eq(classes.id, classId), eq(classes.userId, userId)));
     return true;
   }
 }

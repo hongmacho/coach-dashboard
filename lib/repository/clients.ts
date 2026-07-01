@@ -5,7 +5,7 @@ import { eq, and, sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export class ClientRepository {
-  async create(userId: string, clientData: Omit<Client, "id" | "createdAt" | "updatedAt">): Promise<Client> {
+  async create(userId: string, clientData: Omit<Client, "id" | "userId" | "createdAt" | "updatedAt">): Promise<Client> {
     const now = new Date();
     const id = randomUUID();
 

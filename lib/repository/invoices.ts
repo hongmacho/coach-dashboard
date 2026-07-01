@@ -1,11 +1,11 @@
 import { db } from "@/lib/db";
 import { invoices } from "@/lib/db/schema";
 import { Invoice } from "@/lib/types";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export class InvoiceRepository {
-  async create(clientId: string, data: Omit<Invoice, "id" | "createdAt">): Promise<Invoice> {
+  async create(clientId: string, data: Omit<Invoice, "id" | "clientId" | "createdAt">): Promise<Invoice> {
     const id = randomUUID();
     const now = new Date();
 
@@ -29,21 +29,21 @@ export class InvoiceRepository {
 
   async findById(clientId: string, invoiceId: string): Promise<Invoice | null> {
     const result = await db.query.invoices.findFirst({
-      where: (inv, { eq, and }) => and(eq(inv.id, invoiceId), eq(inv.clientId, clientId)),
+      where: and(eq(invoices.id, invoiceId), eq(invoices.clientId, clientId)),
     });
     return result || null;
   }
 
   async findByClientId(clientId: string): Promise<Invoice[]> {
     return db.query.invoices.findMany({
-      where: (inv, { eq }) => eq(inv.clientId, clientId),
+      where: eq(invoices.clientId, clientId),
       orderBy: (inv, { desc }) => [desc(inv.createdAt)],
     });
   }
 
   async findUnpaid(clientId: string): Promise<Invoice[]> {
     return db.query.invoices.findMany({
-      where: (inv, { eq, and }) => and(eq(inv.clientId, clientId), eq(inv.status, "unpaid")),
+      where: and(eq(invoices.clientId, clientId), eq(invoices.status, "unpaid")),
     });
   }
 
@@ -60,7 +60,7 @@ export class InvoiceRepository {
     const result = await db
       .update(invoices)
       .set(updateData)
-      .where((inv, { eq, and }) => and(eq(inv.id, invoiceId), eq(inv.clientId, clientId)))
+      .where(and(eq(invoices.id, invoiceId), eq(invoices.clientId, clientId)))
       .returning();
 
     return result[0] || null;
@@ -69,8 +69,21 @@ export class InvoiceRepository {
   async delete(clientId: string, invoiceId: string): Promise<boolean> {
     await db
       .delete(invoices)
-      .where((inv, { eq, and }) => and(eq(inv.id, invoiceId), eq(inv.clientId, clientId)));
+      .where(and(eq(invoices.id, invoiceId), eq(invoices.clientId, clientId)));
     return true;
+  }
+
+  async findAll(): Promise<Invoice[]> {
+    return db.query.invoices.findMany({
+      orderBy: (inv, { desc }) => [desc(inv.createdAt)],
+    });
+  }
+
+  async findByStatus(status: "paid" | "unpaid"): Promise<Invoice[]> {
+    return db.query.invoices.findMany({
+      where: eq(invoices.status, status),
+      orderBy: (inv, { desc }) => [desc(inv.createdAt)],
+    });
   }
 }
 

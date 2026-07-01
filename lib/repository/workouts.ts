@@ -5,7 +5,7 @@ import { eq, and } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export class WorkoutRepository {
-  async create(clientId: string, data: Omit<WorkoutSession, "id" | "createdAt" | "updatedAt">): Promise<WorkoutSession> {
+  async create(clientId: string, data: Omit<WorkoutSession, "id" | "clientId" | "createdAt" | "updatedAt">): Promise<WorkoutSession> {
     const now = new Date();
     const id = randomUUID();
 
